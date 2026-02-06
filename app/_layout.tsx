@@ -1,29 +1,26 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
+import AppNavigator from './AppNavigator';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+// import { Animal_vision_Manager } from '@/MasterManager';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+    InterRegular: require('../assets/fonts/Inter_18pt-Regular.ttf'),
+    InterLight: require('../assets/fonts/Inter_18pt-Light.ttf'),
+    InterMedium: require('../assets/fonts/Inter_18pt-Medium.ttf'),
+    InterBlack: require('../assets/fonts/Inter_18pt-Black.ttf'),
+    InterBold: require('../assets/fonts/Inter_18pt-Bold.ttf'),
+    InterSemiBold: require('../assets/fonts/Inter_18pt-SemiBold.ttf')
   });
 
   if (!loaded) {
-    // Async font loading only occurs in development.
     return null;
   }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <AppNavigator/>
+    // <Animal_vision_Manager/>
   );
 }

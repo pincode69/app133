@@ -4,18 +4,16 @@ import { useThemeColor } from '@/hooks/useThemeColor';
 
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
-  darkColor?: string;
   type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
 };
 
 export function ThemedText({
   style,
   lightColor,
-  darkColor,
   type = 'default',
   ...rest
 }: ThemedTextProps) {
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
+  const color = useThemeColor('text');
 
   return (
     <Text
@@ -35,22 +33,26 @@ export function ThemedText({
 
 const styles = StyleSheet.create({
   default: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: 12,
+    lineHeight: 20,
+    fontFamily: 'InterRegular'
   },
   defaultSemiBold: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: '600',
+    fontSize: 12,
+    lineHeight: 20,
+    fontFamily: 'InterBold'
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
+    fontSize: 24,
     lineHeight: 32,
+    fontWeight: 'bold',
+    fontFamily: 'InterMedium'
   },
   subtitle: {
-    fontSize: 20,
+    fontSize: 16,
+    lineHeight: 18,
     fontWeight: 'bold',
+    fontFamily: 'InterMedium'
   },
   link: {
     lineHeight: 30,
